@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI Test Health Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>CI Test Health Dashboard</h1>
+            <p>Continuous Integration Testing Analytics</p>
+        </div>
+        <div class="status">
+            <span class="status-dot"></span>
+            CI Pipeline Monitoring
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Filters -->
+        <section class="filters">
+            <div>
+                <label for="suiteFilter">Test Suite</label>
+                <select id="suiteFilter">
+                    <option value="all">All Suites</option>
+                    <option value="Authentication">Authentication</option>
+                    <option value="Payment">Payment</option>
+                    <option value="Dashboard">Dashboard</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="typeFilter">Test Type</label>
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="Unit">Unit</option>
+                    <option value="Integration">Integration</option>
+                    <option value="System">System</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="periodFilter">Time Period</label>
+                <select id="periodFilter">
+                    <option value="7">Last 7 Days</option>
+                    <option value="15">Last 15 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>Test Pass Rate</h3>
+                <h2 id="passRate">0%</h2>
+                <p>Overall test success</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Defect Density</h3>
+                <h2 id="defectDensity">0</h2>
+                <p>Defects per 100 tests</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Execution Time</h3>
+                <h2 id="executionTime">0 min</h2>
+                <p>Average execution time</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Code Coverage</h3>
+                <h2 id="codeCoverage">0%</h2>
+                <p>Average code coverage</p>
+            </div>
+
+        </section>
+
+        <!-- Test Distribution -->
+        <section class="charts-grid">
+
+            <div class="chart-card">
+                <h3>Test Execution Trend</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Test Distribution</h3>
+                <canvas id="distributionChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Defect Comparison</h3>
+                <canvas id="defectChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Code Coverage Trend</h3>
+                <canvas id="coverageChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Insights -->
+        <section class="insights-card">
+            <h2>Quality Insights & Alerts</h2>
+            <div id="insights">
+                Loading testing insights...
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>CI Test Health Dashboard | Software Quality Monitoring</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
